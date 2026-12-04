@@ -1,0 +1,5 @@
+{
+    "[zig]": {
+        "editor.inlayHints.enabled": "off"
+    }
+}

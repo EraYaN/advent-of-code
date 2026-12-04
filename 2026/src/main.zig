@@ -20,13 +20,18 @@ const Options = struct {
     };
 };
 
-const Verbs = union(enum) {
-    day1: struct {
+fn day_meta(comptime day_number: comptime_int) type {
+    return struct {
         pub const meta = .{
-            .summary = "day1",
-            .full_text = "Run day 1.",
+            .summary = std.fmt.comptimePrint("day{d}", .{day_number}),
+            .full_text = std.fmt.comptimePrint("Run day {d}.", .{day_number}),
         };
-    },
+    };
+}
+
+const Verbs = union(enum) {
+    day1: day_meta(1),
+    day2: day_meta(2),
 };
 
 pub fn main(init: std.process.Init) !void {
@@ -48,7 +53,8 @@ pub fn main(init: std.process.Init) !void {
     const gpa = init.gpa;
 
     switch (options.verb orelse return error.InvalidArguments) {
-        .day1 => try aoc_2026.day1.run(gpa, io),
+        .day1 => try aoc_2026.days.day1.run(gpa, io),
+        .day2 => try aoc_2026.days.day2.run(gpa, io),
     }
 
     // This is appropriate for anything that lives as long as the process.

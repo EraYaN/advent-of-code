@@ -2,7 +2,13 @@
 const std = @import("std");
 const Io = std.Io;
 
+pub const Day = @import("Day.zig");
 pub const day1 = @import("day1/day1.zig");
+pub const day2 = @import("day2/day2.zig");
+pub const days = .{
+    .day1 = Day.init(day1),
+    .day2 = Day.init(day2),
+};
 
 test {
     std.testing.refAllDecls(day1);
