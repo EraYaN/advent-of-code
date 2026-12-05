@@ -3,15 +3,16 @@ const std = @import("std");
 const Io = std.Io;
 
 pub const Day = @import("Day.zig");
-pub const day1 = @import("day1/day1.zig");
-pub const day2 = @import("day2/day2.zig");
 pub const days = .{
-    .day1 = Day.init(day1),
-    .day2 = Day.init(day2),
+    .day1 = Day.init(@import("day1/day1.zig")),
+    .day2 = Day.init(@import("day2/day2.zig")),
+    .day3 = Day.init(@import("day3/day3.zig")),
 };
 
 test {
-    std.testing.refAllDecls(day1);
+    for (days) |day| {
+        std.testing.refAllDecls(day);
+    }
 }
 
 /// This is a documentation comment to explain the `printAnotherMessage` function below.

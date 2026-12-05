@@ -32,6 +32,7 @@ fn day_meta(comptime day_number: comptime_int) type {
 const Verbs = union(enum) {
     day1: day_meta(1),
     day2: day_meta(2),
+    day3: day_meta(3),
 };
 
 pub fn main(init: std.process.Init) !void {
@@ -55,6 +56,7 @@ pub fn main(init: std.process.Init) !void {
     switch (options.verb orelse return error.InvalidArguments) {
         .day1 => try aoc_2026.days.day1.run(gpa, io),
         .day2 => try aoc_2026.days.day2.run(gpa, io),
+        .day3 => try aoc_2026.days.day3.run(gpa, io),
     }
 
     // This is appropriate for anything that lives as long as the process.
